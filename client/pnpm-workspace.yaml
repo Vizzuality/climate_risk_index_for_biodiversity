@@ -7,3 +7,4 @@ allowBuilds:
 savePrefix: ""
 overrides:
   "@loaders.gl/compression>fflate": "0.7.5"
+  "@mapbox/node-pre-gyp>tar": "8.0.5"
