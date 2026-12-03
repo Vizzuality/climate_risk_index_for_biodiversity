@@ -10,3 +10,4 @@ overrides:
   "@mapbox/node-pre-gyp>tar": "8.0.5"
   "archiver>readdir-glob": "4.0.0"
   "listhen>node-forge": "1.4.4"
+  terser: "5.51.4"
