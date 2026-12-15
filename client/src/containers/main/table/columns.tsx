@@ -58,14 +58,12 @@ const IndicatorCell = ({ indicators }: { indicators: Area["indicator"] }) => {
 
   const hasData = Object.values(climVuln.scenario).some(({ mean }) => mean !== null);
 
-  return (
-    <div className="relative before:absolute before:top-1/2 before:-left-1 before:h-7 before:-translate-y-1/2 before:border-l before:border-slate-300 after:absolute after:top-1/2 after:-right-1 after:h-7 after:-translate-y-1/2 after:border-r after:border-slate-300">
-      {hasData ? (
-        <RiskIndexChart range={{ min: 0, max: 1 }} values={climVuln.scenario} />
-      ) : (
-        <p className="flex h-6 items-center justify-center text-xs text-slate-500">No data</p>
-      )}
-    </div>
+  return hasData ? (
+    <RiskIndexChart range={{ min: 0, max: 1 }} values={climVuln.scenario} />
+  ) : (
+    <p className="relative flex h-6 items-center justify-center text-xs text-slate-500 before:absolute before:top-1/2 before:-left-1 before:h-7 before:-translate-y-1/2 before:border-l before:border-slate-300 after:absolute after:top-1/2 after:-right-1 after:h-7 after:-translate-y-1/2 after:border-r after:border-slate-300">
+      No data
+    </p>
   );
 };
 
@@ -116,7 +114,7 @@ export const areaColumns: ColumnDef<DataTableFeatures, TableArea>[] = [
     sortDescFirst: true,
     sortUndefined: "last",
     cell: (ctx) => <IndicatorCell indicators={ctx.row.original.indicator} />,
-    meta: { className: "w-47" },
+    meta: { className: "w-58" },
   },
   {
     id: "assessed_species",

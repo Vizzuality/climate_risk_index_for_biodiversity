@@ -1,5 +1,6 @@
 import { RiskBadge } from "@/components/risk-badge";
 import type { ScenarioScores as Scores } from "@/lib/scenario-scores";
+import { cn } from "@/lib/utils";
 import type { SCENARIO } from "@/types";
 
 type Range = { min: number | null; max: number | null };
@@ -14,18 +15,31 @@ const scoreFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
+export function ScenarioTag({
+  scenario,
+  className,
+}: Readonly<{ scenario: SCENARIO; className?: string }>) {
+  const { tag, label } = SCENARIOS.find((s) => s.scenario === scenario)!;
+  return (
+    <span
+      title={label}
+      className={cn(
+        "flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-slate-500 text-[10px] font-semibold text-white",
+        className,
+      )}
+    >
+      <span aria-hidden>{tag}</span>
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+}
+
 function ScenarioValues({ render }: Readonly<{ render: (scenario: SCENARIO) => React.ReactNode }>) {
   return (
     <span className="flex items-center justify-end gap-4 text-sm leading-4 tabular-nums text-slate-700">
-      {SCENARIOS.map(({ scenario, tag, label }) => (
+      {SCENARIOS.map(({ scenario }) => (
         <span key={scenario} className="flex items-center gap-1">
-          <span
-            title={label}
-            className="flex size-4 items-center justify-center rounded-[4px] bg-slate-500 text-[10px] font-semibold text-white"
-          >
-            <span aria-hidden>{tag}</span>
-            <span className="sr-only">{label}</span>
-          </span>
+          <ScenarioTag scenario={scenario} />
           {render(scenario)}
         </span>
       ))}

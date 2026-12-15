@@ -33,7 +33,7 @@ export default function AreaPeerComparison() {
                 <span className="block">{label}</span>
                 {description && <span className="block text-xs text-slate-500">{description}</span>}
               </TableCell>
-              <TableCell className="w-47 px-2">
+              <TableCell className="w-60 px-2">
                 {values ? (
                   <RiskIndexChart range={{ min: 0, max: 1 }} values={values} />
                 ) : (
@@ -50,7 +50,7 @@ export default function AreaPeerComparison() {
             <TableHead>
               <span className="sr-only">Group</span>
             </TableHead>
-            <TableHead className="w-47 text-xs uppercase text-slate-700 text-center">
+            <TableHead className="w-60 text-xs uppercase text-slate-700 text-center">
               Overall climate risk
             </TableHead>
           </TableRow>
