@@ -135,19 +135,15 @@ describe("DataTable", () => {
   });
 
   it("writes the search to q and drops it when cleared", async () => {
-    const router = renderTable("/areas?scenario=high&protection=");
+    const router = renderTable("/areas?scenario=high");
     const search = await screen.findByRole("searchbox");
 
     fireEvent.change(search, { target: { value: "char" } });
-    await waitFor(() =>
-      expect(router.state.location.href).toBe("/areas?scenario=high&protection=&q=char"),
-    );
+    await waitFor(() => expect(router.state.location.href).toBe("/areas?scenario=high&q=char"));
     expect(areaOrder()).toEqual(["Charlie"]);
 
     fireEvent.change(search, { target: { value: "" } });
-    await waitFor(() =>
-      expect(router.state.location.href).toBe("/areas?scenario=high&protection="),
-    );
+    await waitFor(() => expect(router.state.location.href).toBe("/areas?scenario=high"));
     expect(areaOrder()).toHaveLength(3);
   });
 
@@ -164,7 +160,7 @@ describe("DataTable", () => {
   });
 
   it("writes the applied protection types to the URL", async () => {
-    const router = renderTable("/areas?q=a&protection=");
+    const router = renderTable("/areas?q=a");
     fireEvent.click(await screen.findByRole("button", { name: "Filters" }));
     fireEvent.click(await screen.findByRole("button", { name: "Governance type" }));
     fireEvent.click(await screen.findByRole("option", { name: "Area of Interest" }));
@@ -188,16 +184,10 @@ describe("DataTable", () => {
     expect(renderedFilters).toBe(before);
   });
 
-  it("starts on MCA and keeps an empty param once the filters are cleared", async () => {
+  it("starts with every governance type", async () => {
     const router = renderTable("/areas");
     await screen.findByRole("link", { name: "Alpha" });
-    expect(areaOrder()).toEqual(["Alpha"]);
-
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Clear" }));
-    fireEvent.click(screen.getByRole("button", { name: "Apply Filters" }));
-
-    await waitFor(() => expect(router.state.location.href).toBe("/areas?protection="));
     expect(areaOrder()).toHaveLength(3);
+    expect(router.state.location.href).toBe("/areas");
   });
 });
