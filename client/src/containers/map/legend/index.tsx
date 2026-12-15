@@ -2,6 +2,7 @@ import { useId } from "react";
 import { useAtom } from "jotai";
 import { LucideChevronLeft, LucideChevronRight } from "lucide-react";
 
+import { ZoomControl } from "@/components/map/zoom-control";
 import { LegendItem } from "@/containers/map/legend/item";
 import { isContextualLayer } from "@/lib/contextual-layers";
 import { MAP_LAYERS } from "@/lib/map-layers";
@@ -36,16 +37,19 @@ export function MapLegend() {
           />
         ))}
       </ul>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-label={open ? "Hide legend" : "Show legend"}
-        onClick={() => setOpen(!open)}
-        className="flex cursor-pointer items-center justify-center rounded-full bg-slate-50 p-2 text-slate-700 hover:bg-slate-200"
-      >
-        <Chevron className="size-4" aria-hidden />
-      </button>
+      <div className="flex flex-col items-center gap-2">
+        <ZoomControl />
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-label={open ? "Hide legend" : "Show legend"}
+          onClick={() => setOpen(!open)}
+          className="flex cursor-pointer items-center justify-center rounded-full bg-slate-50 p-2 text-slate-700 hover:bg-slate-200"
+        >
+          <Chevron className="size-4" aria-hidden />
+        </button>
+      </div>
     </section>
   );
 }
