@@ -4,13 +4,19 @@
 export const BASEMAP_LAND_FILL_LAYER_ID = "country-land";
 export const BASEMAP_BOUNDARIES_LAYER_ID = "admin-1-boundary-bg";
 
-export const BIOREGIONS_OUTLINE_COLOR = "#ec9427";
-// Darker than the raster's orange classes, which the outline colour blends into.
-export const BIOREGIONS_HIGHLIGHT_COLOR = "#b45309";
+export const BIOREGIONS_COLOR = "#28b1c6";
+export const BIOREGIONS_FILL_COLOR = "rgba(40, 177, 198, 0.3)";
+export const BIOREGIONS_HIGHLIGHT_COLOR = "#2ec8e0";
+export const BIOREGIONS_HIGHLIGHT_FILL_COLOR = "rgba(46, 200, 224, 0.5)";
 // The basemap style draws the depth contours; this must stay in sync with its line colour.
 export const BATHYMETRY_CONTOUR_COLOR = "#a6b0c5";
 
-export type LegendSwatch = { label: string; color: string; shape: "outline" | "fill" };
+export type LegendSwatch = {
+  label: string;
+  color: string;
+  shape: "outline" | "fill";
+  fillColor?: string;
+};
 
 export type MapLayerLegend =
   | { type: "discrete" }
@@ -38,8 +44,18 @@ export const MAP_LAYERS = [
     legend: {
       type: "categories",
       items: [
-        { label: "Bioregion", color: BIOREGIONS_OUTLINE_COLOR, shape: "outline" },
-        { label: "Selected in region filter", color: BIOREGIONS_HIGHLIGHT_COLOR, shape: "fill" },
+        {
+          label: "Bioregion",
+          color: BIOREGIONS_COLOR,
+          fillColor: BIOREGIONS_FILL_COLOR,
+          shape: "outline",
+        },
+        {
+          label: "Selected in region filter",
+          color: BIOREGIONS_HIGHLIGHT_COLOR,
+          fillColor: BIOREGIONS_HIGHLIGHT_FILL_COLOR,
+          shape: "outline",
+        },
       ],
     },
   },
