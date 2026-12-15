@@ -27,14 +27,12 @@ const NameCell = ({ species }: { species: Species }) => (
 const RiskCell = ({ risk }: { risk: Species["climate_risk"] }) => {
   const hasData = Object.values(risk).some(({ mean }) => mean !== null);
 
-  return (
-    <div className="relative before:absolute before:top-1/2 before:-left-1 before:h-7 before:-translate-y-1/2 before:border-l before:border-slate-300">
-      {hasData ? (
-        <RiskIndexChart range={{ min: 0, max: 1 }} values={risk} />
-      ) : (
-        <p className="flex h-6 items-center justify-center text-xs text-slate-500">No data</p>
-      )}
-    </div>
+  return hasData ? (
+    <RiskIndexChart range={{ min: 0, max: 1 }} values={risk} />
+  ) : (
+    <p className="relative flex h-6 items-center justify-center text-xs text-slate-500 before:absolute before:top-1/2 before:-left-1 before:h-7 before:-translate-y-1/2 before:border-l before:border-slate-300">
+      No data
+    </p>
   );
 };
 
@@ -68,6 +66,6 @@ export const speciesColumns: ColumnDef<DataTableFeatures, TableSpecies>[] = [
     sortDescFirst: true,
     sortUndefined: "last",
     cell: (ctx) => <RiskCell risk={ctx.row.original.climate_risk} />,
-    meta: { className: "w-47" },
+    meta: { className: "w-58" },
   },
 ];

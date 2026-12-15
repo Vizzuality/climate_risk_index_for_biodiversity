@@ -1,8 +1,11 @@
 import { useRef, useState } from "react";
 
+import { ScenarioTag } from "@/components/scenario-scores";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { IndicatorStats } from "@/containers/main/table/columns";
 import { RISK_CLASSES, riskColorFor } from "@/lib/risk-colormap";
+import { cn } from "@/lib/utils";
+import { useScenario } from "@/store";
 import type { SCENARIO } from "@/types";
 
 const formatter = new Intl.NumberFormat("en-US", {
@@ -23,7 +26,8 @@ function ScenarioTrack({
   label,
   range,
   stats,
-}: Readonly<{ label: string; range: Range; stats: IndicatorStats }>) {
+  selected,
+}: Readonly<{ label: string; range: Range; stats: IndicatorStats; selected: boolean }>) {
   const { min, mean, max } = stats;
   const toPercent = (value: number) => ((value - range.min) / (range.max - range.min)) * 100;
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -60,7 +64,10 @@ function ScenarioTrack({
                 pointerTypeRef.current = null;
               }}
               aria-label={`${label}: mean ${formatter.format(mean)}`}
-              className="absolute top-1/2 size-2 -translate-1/2 rotate-45 shadow-md"
+              className={cn(
+                "absolute top-1/2 -translate-1/2 rotate-45 shadow-md",
+                selected ? "size-2.5" : "size-2",
+              )}
               style={{ left: `${toPercent(mean)}%`, backgroundColor: riskColorFor(mean) }}
             />
             <PopoverContent
@@ -100,20 +107,40 @@ export function RiskIndexChart({
   range: Range;
   values: Record<SCENARIO, IndicatorStats>;
 }>) {
+  const [selectedScenario] = useScenario();
   const toPercent = (value: number) => ((value - range.min) / (range.max - range.min)) * 100;
 
   return (
-    <div className="relative flex h-6 flex-col justify-center gap-3">
-      {RISK_CLASSES.slice(1).map(({ min }) => (
-        <div
-          key={min}
-          className="absolute top-1/2 h-7 -translate-1/2 border-l border-dotted border-slate-300"
-          style={{ left: `${toPercent(min)}%` }}
-        />
-      ))}
-      {SCENARIOS.map(({ scenario, label }) => (
-        <ScenarioTrack key={scenario} label={label} range={range} stats={values[scenario]} />
-      ))}
+    <div className="flex items-center gap-3">
+      <div className="relative flex h-6 min-w-0 flex-1 flex-col justify-center gap-3 before:absolute before:top-1/2 before:-left-1 before:h-7 before:-translate-y-1/2 before:border-l before:border-slate-300 after:absolute after:top-1/2 after:-right-1 after:h-7 after:-translate-y-1/2 after:border-r after:border-slate-300">
+        {RISK_CLASSES.slice(1).map(({ min }) => (
+          <div
+            key={min}
+            className="absolute top-1/2 h-7 -translate-1/2 border-l border-dotted border-slate-300"
+            style={{ left: `${toPercent(min)}%` }}
+          />
+        ))}
+        {SCENARIOS.map(({ scenario, label }) => (
+          <ScenarioTrack
+            key={scenario}
+            label={label}
+            range={range}
+            stats={values[scenario]}
+            selected={scenario === selectedScenario}
+          />
+        ))}
+      </div>
+      <ul className="flex w-13 shrink-0 flex-col gap-0.5 text-xs leading-4 tracking-[0.24px] text-slate-700">
+        {SCENARIOS.map(({ scenario }) => {
+          const { mean } = values[scenario];
+          return (
+            <li key={scenario} className="flex items-center gap-1">
+              <ScenarioTag scenario={scenario} className="bg-slate-400" />
+              {mean === null ? "N/A" : formatter.format(mean)}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
