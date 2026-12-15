@@ -23,7 +23,6 @@ export type Area = {
   governance_type: string;
   status: string;
   designation_type: string;
-  iucn_category: string;
   manager: string;
   url: string | null;
   area_km2: number | null;

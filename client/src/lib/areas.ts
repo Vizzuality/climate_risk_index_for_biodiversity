@@ -13,7 +13,6 @@ export type AreaQueryRow = {
   governance_type: string;
   status: string;
   designation_type: string;
-  iucn_category: string;
   manager: string;
   url: string | null;
   area_km2: number | null;
@@ -62,7 +61,6 @@ export function buildAreas(rows: AreaQueryRow[]): Area[] {
       governance_type: low.governance_type,
       status: low.status,
       designation_type: low.designation_type,
-      iucn_category: low.iucn_category,
       manager: low.manager,
       url: low.url,
       area_km2: low.area_km2,
