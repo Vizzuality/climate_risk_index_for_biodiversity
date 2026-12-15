@@ -12,7 +12,6 @@ export default function AreaStats() {
       value: area?.area_km2 != null ? `${areaFormatter.format(area.area_km2)} km²` : null,
     },
     { label: "Designation", value: area?.designation_type },
-    { label: "IUCN category", value: area?.iucn_category },
     { label: "Status", value: area?.status },
   ];
 

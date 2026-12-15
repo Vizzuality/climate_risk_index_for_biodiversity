@@ -14,7 +14,6 @@ const area: Area = {
   governance_type: "",
   status: "",
   designation_type: "",
-  iucn_category: "",
   manager: "",
   url: null,
   area_km2: null,

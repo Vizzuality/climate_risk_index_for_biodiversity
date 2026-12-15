@@ -12,7 +12,6 @@ function makeRow(experiment: number, base: number, overrides: Partial<AreaQueryR
     governance_type: "MCA",
     status: "Designated",
     designation_type: "Migratory Bird Sanctuary",
-    iucn_category: "IV",
     manager: "Environment and Climate Change Canada",
     url: null,
     area_km2: 10.9,

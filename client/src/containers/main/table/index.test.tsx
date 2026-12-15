@@ -31,7 +31,6 @@ const area = (id: string, name: string, low: number, high: number, governance_ty
   governance_type,
   status: "",
   designation_type: "",
-  iucn_category: "",
   manager: "",
   url: null,
   area_km2: null,
