@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import {
   createMemoryHistory,
@@ -67,6 +67,14 @@ function BboxProbe() {
   );
 }
 
+const onScenarioRender = vi.fn();
+
+function ScenarioReader() {
+  useScenario();
+  onScenarioRender();
+  return null;
+}
+
 function renderAt(path: string) {
   const rootRoute = createRootRoute({
     ...rootSearch,
@@ -76,6 +84,7 @@ function renderAt(path: string) {
         <LayerToggles />
         <LayerSettingsProbe />
         <BboxProbe />
+        <ScenarioReader />
         <Link to="/areas">areas</Link>
         <Outlet />
       </>
@@ -211,6 +220,15 @@ describe("useMapBbox", () => {
     await hrefBecomes(router, "/areas/1192?bbox=-130.12346,40.5,-60.2,60.1");
     expect(await findStatus("bbox")).toBe("-130.12346,40.5,-60.2,60.1");
     expect(await findLinkHref("areas")).toBe("/areas?bbox=-130.12346,40.5,-60.2,60.1");
+  });
+
+  it("leaves components that read other params alone when the view moves", async () => {
+    const router = renderAt("/areas");
+    await screen.findByRole("button", { name: "move" });
+    onScenarioRender.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "move" }));
+    await hrefBecomes(router, "/areas?bbox=-130.12346,40.5,-60.2,60.1");
+    expect(onScenarioRender).not.toHaveBeenCalled();
   });
 
   it("accepts longitudes west of the antimeridian", async () => {

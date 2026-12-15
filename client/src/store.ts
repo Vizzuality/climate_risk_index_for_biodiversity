@@ -104,8 +104,11 @@ export const rootSearch = {
   },
 };
 
+// Each hook selects only the params it reads. The map writes `bbox` at the end of every move,
+// and a hook reading the whole search object re-renders all its callers, like the risk chart
+// in every row of the areas table.
 export const useScenario = () => {
-  const { scenario } = useSearch({ from: "__root__" });
+  const scenario = useSearch({ from: "__root__", select: (search) => search.scenario });
   const navigate = useNavigate();
   const setScenario = (next: SCENARIO) =>
     navigate({ to: ".", search: (prev) => ({ ...prev, scenario: next }), replace: true });
@@ -113,7 +116,7 @@ export const useScenario = () => {
 };
 
 export const useContextualLayers = () => {
-  const { layers } = useSearch({ from: "__root__" });
+  const layers = useSearch({ from: "__root__", select: (search) => search.layers });
   const navigate = useNavigate();
   const visible = useMemo(() => contextualLayersCodec.parse(layers), [layers]);
   const setLayerVisible = (layer: ContextualLayer, show: boolean) =>
@@ -130,7 +133,11 @@ export const useContextualLayers = () => {
 };
 
 export const useLayerSettings = () => {
-  const { layers, hidden, opacity } = useSearch({ from: "__root__" });
+  const { layers, hidden, opacity } = useSearch({
+    from: "__root__",
+    select: ({ layers, hidden, opacity }) => ({ layers, hidden, opacity }),
+    structuralSharing: true,
+  });
   const navigate = useNavigate();
   const contextualLayers = useMemo(() => contextualLayersCodec.parse(layers), [layers]);
   const hiddenLayers = useMemo(() => hiddenLayersCodec.parse(hidden), [hidden]);
@@ -172,7 +179,7 @@ export const useLayerSettings = () => {
 
 // Governance types left off the map by the legend. The area filters don't read them.
 export const useHiddenAreaTypes = () => {
-  const { hiddenTypes } = useSearch({ from: "__root__" });
+  const hiddenTypes = useSearch({ from: "__root__", select: (search) => search.hiddenTypes });
   const navigate = useNavigate();
   const hidden = useMemo(() => hiddenAreaTypesCodec.parse(hiddenTypes), [hiddenTypes]);
   const setHidden = (next: readonly ProtectionType[]) =>
@@ -185,7 +192,7 @@ export const useHiddenAreaTypes = () => {
 };
 
 export const useMapBbox = () => {
-  const { bbox } = useSearch({ from: "__root__" });
+  const bbox = useSearch({ from: "__root__", select: (search) => search.bbox });
   const navigate = useNavigate();
   const value = useMemo(() => bboxCodec.parse(bbox), [bbox]);
   const setBbox = (next: Bbox) =>
